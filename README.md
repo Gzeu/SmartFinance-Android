@@ -6,30 +6,30 @@
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**SmartFinance** este o aplicație Android modernă pentru gestiunea finanțelor personale, construită cu cele mai recente tehnologii și urmând principiile Material Design 3.
+**SmartFinance** is a modern Android application for personal finance management, built with the latest technologies and following Material Design 3 principles.
 
-## ✨ Caracteristici
+## ✨ Features
 
-- 📱 **Modern UI** - Jetpack Compose cu Material Design 3
-- 🎨 **Adaptive Design** - Suport pentru tema întunecată și culori dinamice
-- 📊 **Dashboard inteligent** - Vizualizare clară a balanței și tranzacțiilor
-- 💰 **Gestionare tranzacții** - Adăugare și categorisare facilă
-- 📈 **Analiză financiară** - Grafice și statistici detaliate
-- 🔒 **Securitate** - Protecție locală a datelor
-- 🌐 **Offline-first** - Funcționează și fără internet
+- 📱 **Modern UI** - Jetpack Compose with Material Design 3
+- 🎨 **Adaptive Design** - Dark theme and dynamic colors support
+- 📊 **Smart Dashboard** - Clear visualization of balance and transactions
+- 💰 **Transaction Management** - Easy adding and categorization
+- 📈 **Financial Analytics** - Detailed charts and statistics
+- 🔒 **Security** - Local data protection
+- 🌐 **Offline-first** - Works without internet connection
 
-## 🏗️ Arhitectură
+## 🏗️ Architecture
 
-### Tehnologii folosite:
+### Technologies used:
 
 - **UI**: Jetpack Compose + Material Design 3
-- **Arhitectură**: MVVM + Clean Architecture
+- **Architecture**: MVVM + Clean Architecture
 - **Dependency Injection**: Hilt
 - **Database**: Room
 - **Navigation**: Navigation Compose
 - **Language**: Kotlin 100%
 
-### Structura proiectului:
+### Project structure:
 
 ```
 app/
@@ -47,102 +47,114 @@ app/
 ## 📱 Screenshots
 
 ### 🌟 Welcome Screen
-- Design modern cu Material Design 3
-- Animații fluide
-- Call-to-action clar
+- Modern design with Material Design 3
+- Smooth animations
+- Clear call-to-action
 
 ### 📊 Dashboard
-- Balanța totală vizibilă
-- Venituri vs Cheltuieli
-- Acțiuni rapide
-- Tranzacții recente
+- Total balance visible
+- Income vs Expenses
+- Quick actions
+- Recent transactions
 
-## 🚀 Cum să rulezi proiectul
+## 🚀 How to run the project
 
-### Prerequisitele:
-- Android Studio Hedgehog | 2023.1.1 sau mai nou
-- JDK 8 sau mai nou
+### Prerequisites:
+- Android Studio Hedgehog | 2023.1.1 or newer
+- JDK 8 or newer
 - Android SDK 34
 - Kotlin 1.9.10+
 
-### Pași:
+### Steps:
 
-1. **Clone repository-ul:**
+1. **Clone the repository:**
 ```bash
 git clone https://github.com/Gzeu/SmartFinance-Android.git
 cd SmartFinance-Android
 ```
 
-2. **Deschide în Android Studio:**
-   - File → Open → Selectează folder-ul proiectului
+2. **Open in Android Studio:**
+   - File → Open → Select project folder
 
 3. **Sync project:**
-   - Android Studio va descărca automat dependențele
+   - Android Studio will automatically download dependencies
 
-4. **Rulează aplicația:**
-   - Apasă `Ctrl+R` (Windows) sau `Cmd+R` (Mac)
-   - Sau click pe butonul ▶️ Run
+4. **Run the application:**
+   - Press `Ctrl+R` (Windows) or `Cmd+R` (Mac)
+   - Or click the ▶️ Run button
 
 ## 🎨 Design System
 
-### Culori Material Design 3:
-- **Primary**: Purple tones pentru acțiuni principale
-- **Surface**: Carduri și fundal adaptive
-- **Finance Colors**: Verde pentru venituri, roșu pentru cheltuieli
+### Material Design 3 Colors:
+- **Primary**: Purple tones for main actions
+- **Surface**: Cards and adaptive background
+- **Finance Colors**: Green for income, red for expenses
 
-### Tipografie:
-- **Headlines**: Font bold pentru titluri
-- **Body**: Text standard pentru conținut
-- **Labels**: Text pentru butoane și acțiuni
+### Typography:
+- **Headlines**: Bold font for titles
+- **Body**: Standard text for content
+- **Labels**: Text for buttons and actions
 
 ## 📋 Features Roadmap
 
-- [x] ✅ Ecran Welcome cu Material Design 3
-- [x] ✅ Dashboard cu balanța și tranzacții
-- [x] ✅ Navigație cu Compose Navigation
-- [x] ✅ Tema adaptivă (Light/Dark)
-- [ ] 🔄 Adăugare tranzacții noi
-- [ ] 🔄 Categorisare inteligentă
-- [ ] 🔄 Grafice și analize
-- [ ] 🔄 Export date
-- [ ] 🔄 Backup cloud
-- [ ] 🔄 Notificări smart
+- [x] ✅ Welcome Screen with Material Design 3
+- [x] ✅ Dashboard with balance and transactions
+- [x] ✅ Navigation with Compose Navigation
+- [x] ✅ Adaptive theme (Light/Dark)
+- [ ] 🔄 Add new transactions
+- [ ] 🔄 Smart categorization
+- [ ] 🔄 Charts and analytics
+- [ ] 🔄 Data export
+- [ ] 🔄 Cloud backup
+- [ ] 🔄 Smart notifications
 
-## 🛠️ Dezvoltare
+## 🛠️ Development
 
 ### Branch Strategy:
-- `main` - Codul stabil, production-ready
-- `develop` - Dezvoltare activă
-- `feature/*` - Funcționalități noi
+- `main` - Stable code, production-ready
+- `develop` - Active development
+- `feature/*` - New features
 
 ### Coding Standards:
-- **Kotlin Style Guide** - Urmărim ghidul oficial Kotlin
-- **Clean Code** - Nume descriptive, funcții mici
-- **SOLID Principles** - Arhitectură modulară
+- **Kotlin Style Guide** - Following official Kotlin guidelines
+- **Clean Code** - Descriptive names, small functions
+- **SOLID Principles** - Modular architecture
 
-## 🤝 Contribuții
+## 🚀 Deploy to Vercel
 
-Contribuțiile sunt binevenite! Pentru contribuții majore:
+This project includes a web preview version that can be deployed to Vercel:
 
-1. Fork repository-ul
-2. Creează un branch pentru feature (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push la branch (`git push origin feature/amazing-feature`)
-5. Deschide un Pull Request
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy to Vercel
+vercel --prod
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! For major contributions:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## 📄 License
 
-Acest proiect este licențiat sub MIT License - vezi fișierul [LICENSE](LICENSE) pentru detalii.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
 **George Pricop** - *Blockchain Developer & AI Automation Specialist*
 - GitHub: [@Gzeu](https://github.com/Gzeu)
-- Location: București, România
+- Location: Bucharest, Romania
 
 ---
 
-⭐ **Dacă îți place proiectul, nu uita să dai o stea!** ⭐
+⭐ **If you like the project, don't forget to give it a star!** ⭐
 
 <div align="center">
   <img src="https://img.shields.io/github/stars/Gzeu/SmartFinance-Android?style=social" alt="GitHub stars">

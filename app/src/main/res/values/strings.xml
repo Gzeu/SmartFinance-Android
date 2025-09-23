@@ -4,34 +4,34 @@
     
     <!-- Welcome Screen -->
     <string name="welcome_title">SmartFinance</string>
-    <string name="welcome_subtitle">Gestionează-ți finanțele cu ușurință\nși inteligență artificială</string>
-    <string name="btn_get_started">Începe Acum</string>
-    <string name="btn_view_demo">Vezi Demo</string>
+    <string name="welcome_subtitle">Manage your finances with ease\nand artificial intelligence</string>
+    <string name="btn_get_started">Get Started</string>
+    <string name="btn_view_demo">View Demo</string>
     
     <!-- Dashboard -->
-    <string name="dashboard_greeting">Bună ziua!</string>
+    <string name="dashboard_greeting">Good day!</string>
     <string name="dashboard_user_name">George Pricop</string>
-    <string name="total_balance">Balanța totală</string>
-    <string name="income">Venituri</string>
-    <string name="expenses">Cheltuieli</string>
-    <string name="quick_actions">Acțiuni rapide</string>
-    <string name="recent_transactions">Tranzacții recente</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="income">Income</string>
+    <string name="expenses">Expenses</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="recent_transactions">Recent Transactions</string>
     
     <!-- Quick Actions -->
-    <string name="add_transaction">Adaugă\nTransacție</string>
-    <string name="view_analytics">Vezi\nStatistici</string>
-    <string name="bank_accounts">Conturi\nBancare</string>
+    <string name="add_transaction">Add\nTransaction</string>
+    <string name="view_analytics">View\nAnalytics</string>
+    <string name="bank_accounts">Bank\nAccounts</string>
     
     <!-- Navigation -->
     <string name="nav_dashboard">Dashboard</string>
-    <string name="nav_transactions">Tranzacții</string>
-    <string name="nav_analytics">Analiză</string>
-    <string name="nav_profile">Profil</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_profile">Profile</string>
     
     <!-- Common -->
-    <string name="notifications">Notificări</string>
-    <string name="search">Caută</string>
-    <string name="settings">Setări</string>
-    <string name="logout">Deconectare</string>
+    <string name="notifications">Notifications</string>
+    <string name="search">Search</string>
+    <string name="settings">Settings</string>
+    <string name="logout">Logout</string>
     
 </resources>

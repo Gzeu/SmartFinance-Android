@@ -14,8 +14,8 @@ import com.gzeu.smartfinance.presentation.navigation.SmartFinanceNavigation
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
- * MainActivity - Punctul de intrare principal al aplicației
- * Folosește Jetpack Compose pentru UI modern
+ * MainActivity - Main entry point of the application
+ * Uses Jetpack Compose for modern UI
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

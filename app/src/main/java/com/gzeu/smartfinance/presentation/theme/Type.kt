@@ -7,8 +7,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Material Design 3 Typography pentru SmartFinance
- * Folosește fonturile standard Material Design
+ * Material Design 3 Typography for SmartFinance
+ * Uses standard Material Design fonts
  */
 val Typography = Typography(
     bodyLarge = TextStyle(

@@ -15,8 +15,8 @@ import androidx.compose.ui.unit.dp
 import com.gzeu.smartfinance.presentation.theme.SmartFinanceTheme
 
 /**
- * Ecranul de bun venit al aplicației SmartFinance
- * Design modern cu Material Design 3
+ * SmartFinance app welcome screen
+ * Modern design with Material Design 3
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,7 +54,7 @@ fun WelcomeScreen(
         
         Spacer(modifier = Modifier.height(32.dp))
         
-        // Titlu
+        // Title
         Text(
             text = "SmartFinance",
             style = MaterialTheme.typography.headlineLarge,
@@ -66,7 +66,7 @@ fun WelcomeScreen(
         
         // Subtitle
         Text(
-            text = "Gestionează-ți finanțele cu ușurință\nși inteligență artificială",
+            text = "Manage your finances with ease\nand artificial intelligence",
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -74,7 +74,7 @@ fun WelcomeScreen(
         
         Spacer(modifier = Modifier.height(48.dp))
         
-        // Buton principal
+        // Primary button
         FilledTonalButton(
             onClick = onNavigateToDashboard,
             modifier = Modifier
@@ -83,7 +83,7 @@ fun WelcomeScreen(
             shape = RoundedCornerShape(16.dp)
         ) {
             Text(
-                text = "Începe Acum",
+                text = "Get Started",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Medium
             )
@@ -91,16 +91,16 @@ fun WelcomeScreen(
         
         Spacer(modifier = Modifier.height(16.dp))
         
-        // Buton secundar
+        // Secondary button
         OutlinedButton(
-            onClick = { /* TODO: Implementează demo */ },
+            onClick = { /* TODO: Implement demo */ },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
             Text(
-                text = "Vezi Demo",
+                text = "View Demo",
                 style = MaterialTheme.typography.labelLarge
             )
         }

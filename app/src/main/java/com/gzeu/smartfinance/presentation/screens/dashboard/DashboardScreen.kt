@@ -17,8 +17,8 @@ import com.gzeu.smartfinance.presentation.theme.FinanceGreen
 import com.gzeu.smartfinance.presentation.theme.FinanceRed
 
 /**
- * Ecranul principal Dashboard cu informații financiare
- * Folosește Material Design 3 Cards și componente moderne
+ * Main Dashboard screen with financial information
+ * Uses Material Design 3 Cards and modern components
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +39,7 @@ fun DashboardScreen() {
             ) {
                 Column {
                     Text(
-                        text = "Bună ziua!",
+                        text = "Good evening!",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -51,11 +51,11 @@ fun DashboardScreen() {
                 }
                 
                 IconButton(
-                    onClick = { /* TODO: Implementează notificări */ }
+                    onClick = { /* TODO: Implement notifications */ }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Notifications,
-                        contentDescription = "Notificări"
+                        contentDescription = "Notifications"
                     )
                 }
             }
@@ -74,7 +74,7 @@ fun DashboardScreen() {
                     modifier = Modifier.padding(24.dp)
                 ) {
                     Text(
-                        text = "Balanța totală",
+                        text = "Total Balance",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -96,7 +96,7 @@ fun DashboardScreen() {
                     ) {
                         Column {
                             Text(
-                                text = "Venituri",
+                                text = "Income",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -110,7 +110,7 @@ fun DashboardScreen() {
                         
                         Column {
                             Text(
-                                text = "Cheltuieli",
+                                text = "Expenses",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -129,7 +129,7 @@ fun DashboardScreen() {
         item {
             // Quick Actions
             Text(
-                text = "Acțiuni rapide",
+                text = "Quick Actions",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium
             )
@@ -143,21 +143,21 @@ fun DashboardScreen() {
                 QuickActionCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.Add,
-                    title = "Adaugă\nTransacție",
+                    title = "Add\nTransaction",
                     onClick = { /* TODO */ }
                 )
                 
                 QuickActionCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.Analytics,
-                    title = "Vezi\nStatistici",
+                    title = "View\nAnalytics",
                     onClick = { /* TODO */ }
                 )
                 
                 QuickActionCard(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Default.AccountBalance,
-                    title = "Conturi\nBancare",
+                    title = "Bank\nAccounts",
                     onClick = { /* TODO */ }
                 )
             }
@@ -166,7 +166,7 @@ fun DashboardScreen() {
         item {
             // Recent Transactions
             Text(
-                text = "Tranzacții recente",
+                text = "Recent Transactions",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium
             )
@@ -176,15 +176,15 @@ fun DashboardScreen() {
             TransactionItem(
                 title = when (index) {
                     0 -> "Kaufland"
-                    1 -> "Salariu"
+                    1 -> "Salary"
                     2 -> "Netflix"
-                    3 -> "Benzinărie OMV"
-                    else -> "Transfer bancar"
+                    3 -> "OMV Gas Station"
+                    else -> "Bank Transfer"
                 },
                 category = when (index) {
-                    0 -> "Cumpărături"
-                    1 -> "Venit"
-                    2 -> "Subscripții"
+                    0 -> "Shopping"
+                    1 -> "Income"
+                    2 -> "Subscriptions"
                     3 -> "Transport"
                     else -> "Transfer"
                 },

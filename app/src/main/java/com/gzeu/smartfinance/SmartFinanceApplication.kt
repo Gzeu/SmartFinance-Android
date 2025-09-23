@@ -5,13 +5,13 @@ import dagger.hilt.android.HiltAndroidApp
 
 /**
  * SmartFinance Application Class
- * Entry point pentru aplicația Android cu Hilt Dependency Injection
+ * Entry point for Android app with Hilt Dependency Injection
  */
 @HiltAndroidApp
 class SmartFinanceApplication : Application() {
     
     override fun onCreate() {
         super.onCreate()
-        // Inițializări globale aici
+        // Global initializations here
     }
 }

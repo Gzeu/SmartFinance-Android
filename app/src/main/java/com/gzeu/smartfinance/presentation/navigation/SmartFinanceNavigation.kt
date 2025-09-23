@@ -8,8 +8,8 @@ import com.gzeu.smartfinance.presentation.screens.dashboard.DashboardScreen
 import com.gzeu.smartfinance.presentation.screens.welcome.WelcomeScreen
 
 /**
- * Navigația principală a aplicației SmartFinance
- * Folosește Jetpack Navigation Compose
+ * SmartFinance app main navigation
+ * Uses Jetpack Navigation Compose
  */
 @Composable
 fun SmartFinanceNavigation() {
@@ -36,7 +36,7 @@ fun SmartFinanceNavigation() {
 }
 
 /**
- * Sealed class pentru definirea ecranelor aplicației
+ * Sealed class for defining application screens
  */
 sealed class Screen(val route: String) {
     object Welcome : Screen("welcome")
