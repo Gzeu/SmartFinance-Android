@@ -1,0 +1,22 @@
+{
+  "name": "smartfinance-android",
+  "version": "1.0.0",
+  "description": "Modern Android app for personal finance management with Material Design 3",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve web",
+    "build": "echo 'Static build - no build step needed'",
+    "preview": "serve web",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "android",
+    "kotlin",
+    "material-design",
+    "jetpack-compose",
+    "finance",
+    "mobile-app"
+  ],
+  "author": "George Pricop <pricopgeorge@gmail.com>",
+  "license": "MIT"
+}
