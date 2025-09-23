@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartFinance</string>
+    
+    <!-- Welcome Screen -->
+    <string name="welcome_title">SmartFinance</string>
+    <string name="welcome_subtitle">Gestionează-ți finanțele cu ușurință\nși inteligență artificială</string>
+    <string name="btn_get_started">Începe Acum</string>
+    <string name="btn_view_demo">Vezi Demo</string>
+    
+    <!-- Dashboard -->
+    <string name="dashboard_greeting">Bună ziua!</string>
+    <string name="dashboard_user_name">George Pricop</string>
+    <string name="total_balance">Balanța totală</string>
+    <string name="income">Venituri</string>
+    <string name="expenses">Cheltuieli</string>
+    <string name="quick_actions">Acțiuni rapide</string>
+    <string name="recent_transactions">Tranzacții recente</string>
+    
+    <!-- Quick Actions -->
+    <string name="add_transaction">Adaugă\nTransacție</string>
+    <string name="view_analytics">Vezi\nStatistici</string>
+    <string name="bank_accounts">Conturi\nBancare</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transactions">Tranzacții</string>
+    <string name="nav_analytics">Analiză</string>
+    <string name="nav_profile">Profil</string>
+    
+    <!-- Common -->
+    <string name="notifications">Notificări</string>
+    <string name="search">Caută</string>
+    <string name="settings">Setări</string>
+    <string name="logout">Deconectare</string>
+    
+</resources>
