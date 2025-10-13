@@ -1,0 +1,407 @@
+name: 📱 SmartFinance Android CI/CD
+
+on:
+  push:
+    branches: [ main, develop, 'feature/*' ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+env:
+  JAVA_VERSION: '17'
+  KOTLIN_VERSION: '1.9.20'
+  GRADLE_VERSION: '8.4'
+  API_LEVEL: '34'
+  BUILD_TOOLS: '34.0.0'
+
+jobs:
+  # 🔍 Code Quality & Linting
+  lint:
+    name: 🔍 Code Quality
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔧 Setup Gradle
+        uses: gradle/gradle-build-action@v2
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+          
+      - name: 📦 Cache Android SDK
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.android/sdk
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-android-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-android-
+            
+      - name: 🔍 Kotlin Lint
+        run: ./gradlew ktlintCheck
+        
+      - name: 🔍 Android Lint
+        run: ./gradlew lintDebug
+        
+      - name: 📁 Upload Lint Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/ktlint/
+          retention-days: 7
+
+  # 🧪 Testing Suite
+  test:
+    name: 🧪 Testing
+    runs-on: ubuntu-latest
+    needs: lint
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔧 Setup Gradle
+        uses: gradle/gradle-build-action@v2
+        
+      - name: 📦 Cache Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          
+      - name: 🧪 Run Unit Tests
+        run: ./gradlew testDebugUnitTest
+        
+      - name: 📊 Generate Test Coverage
+        run: ./gradlew jacocoTestReport
+        
+      - name: 📊 Upload Coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          file: ./app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
+          fail_ci_if_error: false
+          
+      - name: 📁 Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            app/build/reports/tests/
+            app/build/reports/jacoco/
+          retention-days: 7
+
+  # 🔒 Security Scanning
+  security:
+    name: 🔒 Security Scan
+    runs-on: ubuntu-latest
+    needs: lint
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔍 Gradle Dependency Check
+        run: ./gradlew dependencyCheckAnalyze
+        
+      - name: 🛡️ CodeQL Analysis
+        uses: github/codeql-action/init@v3
+        with:
+          languages: java
+          
+      - name: 🏗️ Autobuild
+        uses: github/codeql-action/autobuild@v3
+        
+      - name: 🔧 Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        
+      - name: 📁 Upload Security Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            build/reports/dependency-check-report.html
+          retention-days: 30
+
+  # 🏗️ Build Debug APK
+  build-debug:
+    name: 🏗️ Build Debug APK
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔧 Setup Gradle
+        uses: gradle/gradle-build-action@v2
+        
+      - name: 📦 Cache Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          
+      - name: 🏗️ Build Debug APK
+        run: ./gradlew assembleDebug
+        
+      - name: 📱 Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk-${{ github.sha }}
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+  # 🏗️ Build Release APK
+  build-release:
+    name: 🏗️ Build Release APK
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔧 Setup Gradle
+        uses: gradle/gradle-build-action@v2
+        
+      - name: 📦 Cache Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          
+      - name: 🔐 Decode Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p app/keystore
+          echo $ENCODED_STRING | base64 -di > app/keystore/release.keystore
+          
+      - name: 🏗️ Build Release APK
+        run: ./gradlew assembleRelease
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          
+      - name: 📱 Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk-${{ github.sha }}
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 90
+
+  # 🧪 Instrumented Tests
+  instrumented-tests:
+    name: 🧪 Instrumented Tests
+    runs-on: macos-latest
+    needs: build-debug
+    if: github.event_name != 'release'
+    
+    strategy:
+      matrix:
+        api-level: [28, 30, 33]
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: ☕ Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          
+      - name: 🔧 Setup Gradle
+        uses: gradle/gradle-build-action@v2
+        
+      - name: 📦 AVD Cache
+        uses: actions/cache@v3
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ matrix.api-level }}
+          
+      - name: 📱 Create AVD and Generate Snapshot
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Generated AVD snapshot for caching."
+          
+      - name: 🧪 Run Instrumented Tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: ./gradlew connectedCheck
+          
+      - name: 📁 Upload Instrumented Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instrumented-test-results-api${{ matrix.api-level }}
+          path: |
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+          retention-days: 7
+
+  # 🚀 Deploy to Firebase App Distribution
+  deploy-firebase:
+    name: 🚀 Deploy to Firebase
+    runs-on: ubuntu-latest
+    needs: build-debug
+    if: github.ref == 'refs/heads/develop' || github.event_name == 'pull_request'
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 📁 Download Debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: debug-apk-${{ github.sha }}
+          
+      - name: 🚀 Deploy to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          groups: testers
+          file: app-debug.apk
+          releaseNotes: |
+            Build from commit: ${{ github.sha }}
+            
+            Changes:
+            ${{ github.event.head_commit.message }}
+
+  # 🏦 Deploy to Google Play (Internal Testing)
+  deploy-play-store:
+    name: 🏦 Deploy to Play Store
+    runs-on: ubuntu-latest
+    needs: [build-release, instrumented-tests]
+    if: github.event_name == 'release'
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 📁 Download Release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: release-apk-${{ github.sha }}
+          
+      - name: 🚀 Deploy to Play Store
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          packageName: com.gzeu.smartfinance
+          releaseFiles: app-release.apk
+          track: internal
+          status: completed
+          inAppUpdatePriority: 2
+
+  # 📱 Notifications
+  notify:
+    name: 📱 Notify Results
+    runs-on: ubuntu-latest
+    needs: [lint, test, security, build-debug, build-release, instrumented-tests, deploy-firebase, deploy-play-store]
+    if: always()
+    
+    steps:
+      - name: 📱 Slack Notification
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: '#android-builds'
+          username: 'SmartFinance CI/CD'
+          icon_emoji: ':android:'
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+          text: |
+            📱 **SmartFinance Android Build Complete**
+            
+            🔍 Lint: ${{ needs.lint.result }}
+            🧪 Tests: ${{ needs.test.result }}
+            🔒 Security: ${{ needs.security.result }}
+            🏗️ Build Debug: ${{ needs.build-debug.result }}
+            🏗️ Build Release: ${{ needs.build-release.result }}
+            🧪 Instrumented: ${{ needs.instrumented-tests.result }}
+            🚀 Firebase: ${{ needs.deploy-firebase.result }}
+            🏦 Play Store: ${{ needs.deploy-play-store.result }}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        if: always()
+        
+      - name: 📧 Email Notification
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "🔴 SmartFinance Android - Build Failed"
+          body: |
+            The Android CI/CD pipeline failed for commit ${{ github.sha }}.
+            
+            Repository: ${{ github.repository }}
+            Branch: ${{ github.ref }}
+            Workflow: ${{ github.workflow }}
+            
+            Please check the logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
