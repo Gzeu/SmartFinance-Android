@@ -38,7 +38,7 @@ jobs:
           gradle-version: ${{ env.GRADLE_VERSION }}
           
       - name: 📦 Cache Android SDK
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.android/sdk
@@ -84,7 +84,7 @@ jobs:
         uses: gradle/gradle-build-action@v2
         
       - name: 📦 Cache Dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -173,7 +173,7 @@ jobs:
         uses: gradle/gradle-build-action@v2
         
       - name: 📦 Cache Dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -211,7 +211,7 @@ jobs:
         uses: gradle/gradle-build-action@v2
         
       - name: 📦 Cache Dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -264,7 +264,7 @@ jobs:
         uses: gradle/gradle-build-action@v2
         
       - name: 📦 AVD Cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: avd-cache
         with:
           path: |
